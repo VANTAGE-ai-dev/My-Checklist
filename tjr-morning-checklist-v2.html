@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Market Checklist — 9:30 EST</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090c;
+  --surface: #0d1117;
+  --card: #12171e;
+  --border: #1e2530;
+  --gold: #f0b429;
+  --gold-dim: #9a7418;
+  --gold-glow: rgba(240,180,41,0.08);
+  --blue: #4fa3e0;
+  --blue-dim: rgba(79,163,224,0.1);
+  --green: #34d399;
+  --green-dim: rgba(52,211,153,0.1);
+  --red: #f87171;
+  --red-dim: rgba(248,113,113,0.1);
+  --purple: #a78bfa;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --subtle: #1e2d3d;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  animation: fadeDown 0.5s ease both;
+}
+
+.top-left h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 34px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.top-left h1 span { color: var(--gold); }
+.top-left .sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.clock-wrap { text-align: right; }
+#clock { font-family:'Bebas Neue',sans-serif; font-size:32px; letter-spacing:2px; color:var(--gold); line-height:1; }
+#date-str { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; margin-top:2px; }
+#countdown { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); margin-top:3px; }
+#countdown.urgent { color: var(--red); }
+#countdown.soon   { color: var(--gold); }
+#countdown.open   { color: var(--green); }
+
+/* ── PROGRESS ── */
+.progress-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: fadeUp 0.5s 0.1s ease both;
+}
+
+.ring-wrap { position:relative; width:52px; height:52px; flex-shrink:0; }
+.ring-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+.ring-bg   { fill:none; stroke:var(--border); stroke-width:5; }
+.ring-prog { fill:none; stroke-width:5; stroke-linecap:round; stroke-dasharray:132; stroke-dashoffset:132; transition:stroke-dashoffset 0.5s ease, stroke 0.4s; }
+.ring-num  { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Bebas Neue',sans-serif; font-size:15px; line-height:1; transition:color 0.4s; }
+
+.progress-text { flex:1; }
+.progress-title { font-size:13px; font-weight:600; color:var(--text); margin-bottom:3px; }
+.progress-sub   { font-size:11.5px; color:var(--muted); font-weight:400; }
+
+.reset-link {
+  font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); cursor:pointer;
+  letter-spacing:1px; text-transform:uppercase; border:1px solid var(--border);
+  padding:4px 10px; border-radius:4px; transition:all 0.15s; white-space:nowrap;
+}
+.reset-link:hover { border-color:var(--gold-dim); color:var(--gold); }
+
+/* ── EXPLAIN CALLOUTS ── */
+.explain {
+  border-radius: 8px;
+  padding: 11px 13px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 400;
+  border-left: 2px solid;
+  background: var(--surface);
+}
+.explain.gold   { border-color: var(--gold);   background: rgba(240,180,41,0.04); }
+.explain.blue   { border-color: var(--blue);   background: rgba(79,163,224,0.04); }
+.explain.purple { border-color: var(--purple); background: rgba(167,139,250,0.04); }
+.explain strong { color: var(--text); font-weight: 600; }
+
+/* ── BIAS BOX ── */
+.bias-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  animation: fadeUp 0.5s 0.15s ease both;
+}
+
+.bias-label {
+  font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--muted); margin-bottom:10px;
+}
+
+.bias-row { display:flex; gap:7px; align-items:center; margin-bottom:8px; }
+.bias-row:last-of-type { margin-bottom: 0; }
+
+.bias-instrument { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1px; width:68px; flex-shrink:0; }
+.bias-instrument.nas { color: var(--gold); }
+.bias-instrument.spx { color: var(--blue); }
+
+.bias-btn {
+  flex:1; padding:7px 0; border-radius:6px; border:1px solid var(--border);
+  background:var(--surface); font-family:'DM Mono',monospace; font-size:10px;
+  letter-spacing:1px; cursor:pointer; transition:all 0.15s; color:var(--muted);
+}
+.bias-btn:hover { border-color:var(--muted); color:var(--text); }
+.bias-btn.bull.active { border-color:var(--green); color:var(--green); background:var(--green-dim); }
+.bias-btn.bear.active { border-color:var(--red);   color:var(--red);   background:var(--red-dim); }
+.bias-btn.none.active { border-color:var(--muted); color:var(--muted); background:rgba(100,116,139,0.08); }
+
+.bias-agree { font-family:'DM Mono',monospace; font-size:10px; margin-top:8px; padding:7px 10px; border-radius:5px; display:none; }
+.bias-agree.show { display:block; }
+.bias-agree.agree    { background:var(--green-dim); color:var(--green); border:1px solid rgba(52,211,153,0.2); }
+.bias-agree.disagree { background:var(--gold-glow); color:var(--gold);  border:1px solid rgba(240,180,41,0.2); }
+.bias-agree.neutral  { background:rgba(100,116,139,0.06); color:var(--muted); border:1px solid var(--border); }
+
+/* ── SECTIONS ── */
+.section { margin-bottom: 14px; animation: fadeUp 0.5s ease both; }
+.section:nth-child(3) { animation-delay:0.2s; }
+.section:nth-child(4) { animation-delay:0.28s; }
+.section:nth-child(5) { animation-delay:0.36s; }
+.section:nth-child(6) { animation-delay:0.44s; }
+.section:nth-child(7) { animation-delay:0.52s; }
+
+.section-hdr {
+  display:flex; align-items:center; gap:8px; padding:0 0 8px; margin-bottom:4px;
+}
+.section-icon {
+  font-size:14px; width:28px; height:28px; display:flex; align-items:center;
+  justify-content:center; border-radius:6px; background:var(--surface);
+  border:1px solid var(--border); flex-shrink:0;
+}
+.section-title { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1px; flex:1; }
+.section-count { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+/* ── CHECKLIST ITEMS ── */
+.cl-item {
+  display:flex; align-items:flex-start; gap:11px; padding:11px 14px;
+  background:var(--card); border:1px solid var(--border); border-radius:8px;
+  margin-bottom:5px; cursor:pointer; user-select:none; transition:all 0.15s;
+}
+.cl-item:hover { border-color:var(--subtle); background:#141c25; transform:translateX(2px); }
+.cl-item.checked { border-color:rgba(52,211,153,0.25); background:rgba(52,211,153,0.03); }
+.cl-item.checked .cl-text { color:var(--muted); text-decoration:line-through; text-decoration-color:#2a3340; }
+
+.cl-box {
+  width:18px; height:18px; border-radius:4px; border:1.5px solid var(--muted);
+  flex-shrink:0; margin-top:2px; display:flex; align-items:center;
+  justify-content:center; font-size:10px; transition:all 0.15s;
+}
+.cl-item.checked .cl-box { border-color:var(--green); background:var(--green-dim); color:var(--green); }
+
+.cl-text { font-size:13px; line-height:1.5; color:var(--text); flex:1; font-weight:400; transition:color 0.15s; }
+.cl-note { font-size:11px; color:var(--muted); margin-top:3px; font-weight:400; font-style:italic; }
+
+.cl-tag {
+  font-family:'DM Mono',monospace; font-size:9px; padding:2px 7px; border-radius:3px;
+  flex-shrink:0; margin-top:3px; letter-spacing:0.3px;
+}
+.t-gold   { background:var(--gold-glow);  color:var(--gold);   border:1px solid rgba(240,180,41,0.18); }
+.t-blue   { background:var(--blue-dim);   color:var(--blue);   border:1px solid rgba(79,163,224,0.18); }
+.t-purple { background:rgba(167,139,250,0.08); color:var(--purple); border:1px solid rgba(167,139,250,0.18); }
+.t-green  { background:var(--green-dim);  color:var(--green);  border:1px solid rgba(52,211,153,0.18); }
+.t-red    { background:var(--red-dim);    color:var(--red);    border:1px solid rgba(248,113,113,0.18); }
+
+/* ── GATE ── */
+.gate {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:16px; margin-bottom:14px; text-align:center;
+  animation: fadeUp 0.5s 0.58s ease both;
+}
+.gate-title { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--muted); margin-bottom:10px; }
+.gate-score { font-family:'Bebas Neue',sans-serif; font-size:52px; line-height:1; transition:color 0.4s; color:var(--red); }
+.gate-status { font-size:13px; font-weight:600; margin-top:5px; transition:color 0.4s; color:var(--muted); }
+.gate-advice { margin-top:8px; font-size:12px; color:var(--muted); line-height:1.6; font-weight:400; }
+
+/* ── HARD RULES ── */
+.rules-box {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  overflow:hidden; margin-bottom:14px; animation: fadeUp 0.5s 0.62s ease both;
+}
+.rules-hdr {
+  padding:10px 14px; background:var(--surface); border-bottom:1px solid var(--border);
+  font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--red);
+}
+.rule-item {
+  display:flex; gap:10px; align-items:flex-start; padding:10px 14px;
+  border-bottom:1px solid var(--border); font-size:12.5px; color:var(--muted);
+  line-height:1.55; font-weight:400;
+}
+.rule-item:last-child { border-bottom:none; }
+.rule-num { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--red); flex-shrink:0; line-height:1; margin-top:-1px; }
+
+/* ── JOURNAL ── */
+.journal-box {
+  background:var(--card); border:1px solid rgba(240,180,41,0.15);
+  border-radius:10px; padding:14px 16px; margin-bottom:14px;
+  animation: fadeUp 0.5s 0.66s ease both;
+}
+.journal-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--gold); margin-bottom:10px; }
+.journal-field {
+  width:100%; background:var(--surface); border:1px solid var(--border); border-radius:6px;
+  color:var(--text); font-family:'DM Sans',sans-serif; font-size:12.5px; padding:9px 12px;
+  margin-bottom:6px; resize:none; outline:none; transition:border-color 0.15s; line-height:1.5;
+}
+.journal-field:focus { border-color:var(--gold-dim); }
+.journal-field::placeholder { color:var(--muted); }
+.save-btn {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase;
+  padding:8px 18px; border-radius:6px; border:1px solid var(--gold-dim); background:var(--gold-glow);
+  color:var(--gold); cursor:pointer; transition:all 0.15s; width:100%;
+}
+.save-btn:hover { background:rgba(240,180,41,0.14); }
+.saved-note { font-family:'DM Mono',monospace; font-size:10px; color:var(--green); text-align:center; margin-top:6px; display:none; }
+
+/* ── QUOTE CARD ── */
+.quote-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 18px 16px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.5s 0.72s ease both;
+}
+
+.quote-card::before {
+  content: '"';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  color: rgba(240,180,41,0.05);
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.quote-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.quote-text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.quote-author {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.quote-context {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-radius: 6px;
+  border-left: 2px solid var(--gold-dim);
+  font-weight: 400;
+}
+
+@keyframes fadeDown { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(12px)}  to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-left">
+    <h1>PRE-MARKET<br><span>CHECKLIST</span></h1>
+    <div class="sub">NAS100 · SPX500 · 9:30 EST</div>
+  </div>
+  <div class="clock-wrap">
+    <div id="clock">--:--:--</div>
+    <div id="date-str">---</div>
+    <div id="countdown">...</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar">
+  <div class="ring-wrap">
+    <svg viewBox="0 0 48 48">
+      <circle class="ring-bg" cx="24" cy="24" r="21"/>
+      <circle class="ring-prog" id="ring-prog" cx="24" cy="24" r="21"/>
+    </svg>
+    <div class="ring-num" id="ring-num" style="color:var(--red)">0%</div>
+  </div>
+  <div class="progress-text">
+    <div class="progress-title" id="progress-title">Not ready — work through checklist</div>
+    <div class="progress-sub"   id="progress-sub">Tick every item before 9:30</div>
+  </div>
+  <div class="reset-link" onclick="resetAll()">↺ RESET</div>
+</div>
+
+<!-- BIAS -->
+<div class="bias-box">
+  <div class="bias-label">// Step 1 — Today's 4H Bias</div>
+  <div class="bias-row">
+    <div class="bias-instrument nas">NAS100</div>
+    <button class="bias-btn bull" onclick="setBias('nas','bull')">↑ BULL</button>
+    <button class="bias-btn bear" onclick="setBias('nas','bear')">↓ BEAR</button>
+    <button class="bias-btn none" onclick="setBias('nas','none')">— NONE</button>
+  </div>
+  <div class="bias-row">
+    <div class="bias-instrument spx">SPX500</div>
+    <button class="bias-btn bull" onclick="setBias('spx','bull')">↑ BULL</button>
+    <button class="bias-btn bear" onclick="setBias('spx','bear')">↓ BEAR</button>
+    <button class="bias-btn none" onclick="setBias('spx','none')">— NONE</button>
+  </div>
+  <div class="bias-agree" id="bias-agree"></div>
+</div>
+
+<!-- SECTION 1: LEVELS -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-icon">📍</div>
+    <div class="section-title">Mark Your Levels</div>
+    <div class="section-count" id="cnt-levels">0/4</div>
+  </div>
+
+  <div class="explain gold">
+    <strong>What are these levels?</strong> NAS100 and SPX500 trade nearly 24hrs but real volume only comes in at 9:30am EST. Everything before that is low-volume movement. The <strong>pre-market high and low</strong> are the highest and lowest prices reached between yesterday 4pm and today 9:30am. At the open, institutions deliberately spike price through these levels to grab the orders sitting there — that spike is your TJR sweep. The <strong>overnight and London levels</strong> are secondary targets further away.
+  </div>
+
+  <div class="cl-item" onclick="toggle(this)" data-section="levels">
+    <div class="cl-box"></div>
+    <div class="cl-text">Previous day high & low marked on both NAS100 and SPX500
+      <div class="cl-note">Yesterday's full session range — major liquidity reference</div>
+    </div>
+    <span class="cl-tag t-gold">TJR</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="levels">
+    <div class="cl-box"></div>
+    <div class="cl-text">Overnight high & low marked (yesterday 4pm → now)
+      <div class="cl-note">Price movement while US markets were closed — secondary sweep targets</div>
+    </div>
+    <span class="cl-tag t-gold">TJR</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="levels">
+    <div class="cl-box"></div>
+    <div class="cl-text">London session high & low marked (2–5am EST)
+      <div class="cl-note">European institutions move NAS100/SPX500 too — these are real liquidity levels</div>
+    </div>
+    <span class="cl-tag t-gold">TJR</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="levels">
+    <div class="cl-box"></div>
+    <div class="cl-text">Pre-market high & low marked — PRIMARY sweep targets ⭐
+      <div class="cl-note">Freshest levels — price almost always sweeps one of these at 9:30 before the real move</div>
+    </div>
+    <span class="cl-tag t-red">Most Important</span>
+  </div>
+</div>
+
+<!-- SECTION 2: VWAP & POC -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-icon">⚖️</div>
+    <div class="section-title">VWAP & POC</div>
+    <div class="section-count" id="cnt-vp">0/4</div>
+  </div>
+
+  <div class="explain blue">
+    <strong>VWAP (for NAS100/SPX500 only — not forex):</strong> Resets fresh at 9:30am every day. Every institutional trading desk on Wall Street uses VWAP as their daily benchmark — they buy below it and sell above it. Price above VWAP = institutions are net buyers today. Price below = net sellers. Use it as: (1) bias filter — does it agree with your 4H direction? (2) TP1 — if you enter below VWAP on a long, VWAP is your first profit target. Price gets pulled back to it like a magnet.
+  </div>
+
+  <div class="explain purple">
+    <strong>POC (Point of Control):</strong> The single price where the most volume traded yesterday. Institutions did the most business there. Think of it as yesterday's "fair price." Today, price will reference it constantly — bouncing off it, stalling at it, or gravitating toward it. Use it as: (1) bias filter — price above POC = bullish lean, below = bearish lean. (2) extra confluence — if your FVG entry sits at POC, smart money is interested at that exact level. (3) TP2 target — if you're below POC on a long, it's your runner target.
+  </div>
+
+  <div class="cl-item" onclick="toggle(this)" data-section="vp">
+    <div class="cl-box"></div>
+    <div class="cl-text">Previous day POC marked on both charts
+      <div class="cl-note">Anchor Volume Profile: yesterday 9:30am → 4pm. The widest bar = POC line</div>
+    </div>
+    <span class="cl-tag t-purple">POC</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="vp">
+    <div class="cl-box"></div>
+    <div class="cl-text">Price position vs POC noted — above (bullish lean) or below (bearish lean)?
+      <div class="cl-note">Add this to your 4H bias — if both agree, conviction is higher</div>
+    </div>
+    <span class="cl-tag t-purple">POC</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="vp">
+    <div class="cl-box"></div>
+    <div class="cl-text">VWAP indicator active on chart — will reset at 9:30am open
+      <div class="cl-note">This is US indices only — VWAP resets daily at the open, unlike forex</div>
+    </div>
+    <span class="cl-tag t-blue">VWAP</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="vp">
+    <div class="cl-box"></div>
+    <div class="cl-text">VWAP direction confirms my bias (price above = long bias, below = short bias)
+      <div class="cl-note">If VWAP and 4H bias conflict — reduce to 0.5% size or skip</div>
+    </div>
+    <span class="cl-tag t-blue">VWAP</span>
+  </div>
+</div>
+
+<!-- SECTION 3: BIAS -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-icon">📊</div>
+    <div class="section-title">Bias Confirmation</div>
+    <div class="section-count" id="cnt-bias">0/3</div>
+  </div>
+
+  <div class="cl-item" onclick="toggle(this)" data-section="bias">
+    <div class="cl-box"></div>
+    <div class="cl-text">4H bias decided and written in bias selector above — committed to it
+      <div class="cl-note">Only take trades in this direction today. Do not flip mid-session.</div>
+    </div>
+    <span class="cl-tag t-gold">TJR</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="bias">
+    <div class="cl-box"></div>
+    <div class="cl-text">SPX500 read first — is it confirming the same direction as NAS100?
+      <div class="cl-note">SPX500 is your cleaner bias read. NAS100 is where you execute.</div>
+    </div>
+    <span class="cl-tag t-blue">SPX Read</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="bias">
+    <div class="cl-box"></div>
+    <div class="cl-text">NAS100 & SPX500 agree on direction (or size reduced if conflicting)
+      <div class="cl-note">Both agree = full size A+ setups. Conflict = 0.5% max risk only.</div>
+    </div>
+    <span class="cl-tag t-gold">Confluence</span>
+  </div>
+</div>
+
+<!-- SECTION 4: NEWS -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-icon">📰</div>
+    <div class="section-title">News & Events</div>
+    <div class="section-count" id="cnt-news">0/2</div>
+  </div>
+
+  <div class="cl-item" onclick="toggle(this)" data-section="news">
+    <div class="cl-box"></div>
+    <div class="cl-text">Economic calendar checked — aware of any red events at 9:30 or 10:00am
+      <div class="cl-note">Check investing.com/economic-calendar — filter for USD high impact</div>
+    </div>
+    <span class="cl-tag t-red">News</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="news">
+    <div class="cl-box"></div>
+    <div class="cl-text">If news present — size reduced and have a plan to protect trade before event
+      <div class="cl-note">Aim to hit TP1 or move SL to breakeven before the news hits</div>
+    </div>
+    <span class="cl-tag t-red">News</span>
+  </div>
+</div>
+
+<!-- SECTION 5: MINDSET -->
+<div class="section">
+  <div class="section-hdr">
+    <div class="section-icon">🧠</div>
+    <div class="section-title">Mindset Check</div>
+    <div class="section-count" id="cnt-mind">0/3</div>
+  </div>
+
+  <div class="cl-item" onclick="toggle(this)" data-section="mind">
+    <div class="cl-box"></div>
+    <div class="cl-text">Emotional state is calm — not carrying yesterday's frustration or losses
+      <div class="cl-note">If you're still thinking about yesterday's trade, you're not ready yet</div>
+    </div>
+    <span class="cl-tag t-green">Mindset</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="mind">
+    <div class="cl-box"></div>
+    <div class="cl-text">I will NOT enter on the first 9:30 candle — watch only until at least 9:35
+      <div class="cl-note">The first candle is almost always noise. Let price show its hand first.</div>
+    </div>
+    <span class="cl-tag t-green">Discipline</span>
+  </div>
+  <div class="cl-item" onclick="toggle(this)" data-section="mind">
+    <div class="cl-box"></div>
+    <div class="cl-text">If no valid sweep + BOS by 10:15am — session is over, platform closed
+      <div class="cl-note">No setup = no trade. Protecting capital on dead days is a skill.</div>
+    </div>
+    <span class="cl-tag t-green">Kill Zone</span>
+  </div>
+</div>
+
+<!-- GATE -->
+<div class="gate">
+  <div class="gate-title">// Session Readiness</div>
+  <div class="gate-score"  id="gate-score">0%</div>
+  <div class="gate-status" id="gate-status">Complete checklist above</div>
+  <div class="gate-advice" id="gate-advice">Work through every section before the open.</div>
+</div>
+
+<!-- HARD RULES -->
+<div class="rules-box">
+  <div class="rules-hdr">⚡ Hard Rules — Non-Negotiable</div>
+  <div class="rule-item"><div class="rule-num">1</div>No trade without a pre-market sweep AND a BOS confirmation. One without the other = no entry, ever.</div>
+  <div class="rule-item"><div class="rule-num">2</div>SL goes just below/above the swept level. Never a round number. Never a random distance.</div>
+  <div class="rule-item"><div class="rule-num">3</div>50% off at VWAP (TP1). Move SL to breakeven. Let runner target prev day POC (TP2).</div>
+  <div class="rule-item"><div class="rule-num">4</div>2 losses in one session = platform closed immediately. No revenge trades. No exceptions.</div>
+  <div class="rule-item"><div class="rule-num">5</div>No setup by 10:15am = session is done. Close everything and walk away.</div>
+</div>
+
+<!-- JOURNAL -->
+<div class="journal-box">
+  <div class="journal-label">// Morning Journal — 2 Minutes Max</div>
+  <textarea class="journal-field" id="j-bias" rows="2" placeholder="Today's bias + why (e.g. NAS bullish — 4H higher highs, price above prev day POC)"></textarea>
+  <textarea class="journal-field" id="j-key"  rows="2" placeholder="Key levels today (e.g. pre-mkt low at 19,820 — main sweep target, POC at 19,780)"></textarea>
+  <textarea class="journal-field" id="j-mind" rows="2" placeholder="Mindset note (e.g. yesterday was a loss but process was right — moving on clean today)"></textarea>
+  <button class="save-btn" onclick="saveJournal()">💾 SAVE TODAY'S ENTRY</button>
+  <div class="saved-note" id="saved-note">✅ Saved — good luck today</div>
+</div>
+
+<!-- QUOTE CARD -->
+<div class="quote-card">
+  <div class="quote-label">// Today's Trading Mindset</div>
+  <div class="quote-text" id="quote-text"></div>
+  <div class="quote-author" id="quote-author"></div>
+  <div class="quote-context" id="quote-context"></div>
+</div>
+
+<script>
+// ─── CLOCK ───────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+
+  const days   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('date-str').textContent =
+    `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+  const cdEl = document.getElementById('countdown');
+  const est  = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+  const target = new Date(est);
+  target.setHours(9, 30, 0, 0);
+  const diff = target - est;
+
+  if (diff <= 0 && diff > -45 * 60 * 1000) {
+    const em = Math.floor(Math.abs(diff) / 60000);
+    const es = Math.floor((Math.abs(diff) % 60000) / 1000);
+    cdEl.textContent = `🔔 OPEN — ${em}m ${es}s in session`;
+    cdEl.className = 'open';
+  } else if (diff < 0) {
+    cdEl.textContent = 'Session in progress / closed';
+    cdEl.className = '';
+  } else {
+    const total = Math.floor(diff / 1000);
+    const hh = Math.floor(total / 3600);
+    const mm = Math.floor((total % 3600) / 60);
+    const ss = total % 60;
+    cdEl.textContent = hh > 0 ? `${hh}h ${mm}m to 9:30` : `${mm}m ${ss}s to 9:30`;
+    cdEl.className = total < 300 ? 'urgent' : total < 1800 ? 'soon' : '';
+  }
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ─── BIAS ────────────────────────────────────────────────
+let biasState = { nas: null, spx: null };
+
+function setBias(inst, dir) {
+  biasState[inst] = dir;
+  const rowIndex = inst === 'nas' ? 2 : 3;
+  document.querySelectorAll(`.bias-row:nth-child(${rowIndex}) .bias-btn`).forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`.bias-row:nth-child(${rowIndex}) .bias-btn.${dir}`).forEach(b => b.classList.add('active'));
+  updateBiasAgree();
+}
+
+function updateBiasAgree() {
+  const el = document.getElementById('bias-agree');
+  const { nas, spx } = biasState;
+  if (!nas || !spx) { el.className = 'bias-agree'; return; }
+  if (nas === 'none' || spx === 'none') {
+    el.className = 'bias-agree show neutral';
+    el.textContent = '⚠️ No clear bias on one instrument — wait for clarity or half size only';
+  } else if (nas === spx) {
+    el.className = 'bias-agree show agree';
+    el.textContent = `✅ Both agree — ${nas === 'bull' ? 'BULLISH 🟢' : 'BEARISH 🔴'}. Full size setups available.`;
+  } else {
+    el.className = 'bias-agree show disagree';
+    el.textContent = '⚠️ NAS100 and SPX500 conflict — max 0.5% risk today, wait for alignment';
+  }
+}
+
+// ─── CHECKLIST ───────────────────────────────────────────
+const SECTION_TOTALS = { levels: 4, vp: 4, bias: 3, news: 2, mind: 3 };
+const TOTAL_ITEMS = 16;
+
+function toggle(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.cl-box').innerHTML = el.classList.contains('checked') ? '✓' : '';
+  updateAll();
+}
+
+function updateAll() {
+  Object.keys(SECTION_TOTALS).forEach(sec => {
+    const done = document.querySelectorAll(`.cl-item.checked[data-section="${sec}"]`).length;
+    const cnt  = document.getElementById(`cnt-${sec}`);
+    if (cnt) cnt.textContent = `${done}/${SECTION_TOTALS[sec]}`;
+  });
+
+  const done = document.querySelectorAll('.cl-item.checked').length;
+  const pct  = Math.round((done / TOTAL_ITEMS) * 100);
+  const offset = 132 - (132 * pct / 100);
+
+  const ring   = document.getElementById('ring-prog');
+  const num    = document.getElementById('ring-num');
+  const ptitle = document.getElementById('progress-title');
+  const psub   = document.getElementById('progress-sub');
+  const gs     = document.getElementById('gate-score');
+  const gst    = document.getElementById('gate-status');
+  const gad    = document.getElementById('gate-advice');
+
+  ring.style.strokeDashoffset = offset;
+  gs.textContent = pct + '%';
+  num.textContent = pct + '%';
+
+  if (pct === 100) {
+    const col = '#34d399';
+    ring.style.stroke = col; num.style.color = col; gs.style.color = col; gst.style.color = col;
+    ptitle.textContent = '✅ Ready — all boxes ticked';
+    psub.textContent   = `${done} / ${TOTAL_ITEMS} complete · Session is a go`;
+    gst.textContent    = '✅ You are ready to trade';
+    gad.textContent    = 'Every condition is met. Wait for your sweep at 9:30. Do not enter the first candle. Trust your process.';
+  } else if (pct >= 70) {
+    const col = '#f0b429';
+    ring.style.stroke = col; num.style.color = col; gs.style.color = col; gst.style.color = col;
+    ptitle.textContent = '⚠️ Almost — finish remaining items';
+    psub.textContent   = `${done} / ${TOTAL_ITEMS} complete`;
+    gst.textContent    = '⚠️ Nearly ready — a few boxes left';
+    gad.textContent    = "You're close. Don't skip the last boxes — they matter as much as the first.";
+  } else {
+    const col = '#f87171';
+    ring.style.stroke = col; num.style.color = col; gs.style.color = col; gst.style.color = col;
+    ptitle.textContent = 'Not ready — work through checklist';
+    psub.textContent   = `${done} / ${TOTAL_ITEMS} complete`;
+    gst.textContent    = '🚫 Not ready to trade yet';
+    gad.textContent    = 'Complete every section before the open. The preparation IS the edge.';
+  }
+}
+
+function resetAll() {
+  document.querySelectorAll('.cl-item').forEach(el => {
+    el.classList.remove('checked');
+    el.querySelector('.cl-box').innerHTML = '';
+  });
+  biasState = { nas: null, spx: null };
+  document.querySelectorAll('.bias-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('bias-agree').className = 'bias-agree';
+  document.getElementById('j-bias').value = '';
+  document.getElementById('j-key').value  = '';
+  document.getElementById('j-mind').value = '';
+  document.getElementById('saved-note').style.display = 'none';
+  updateAll();
+}
+
+// ─── JOURNAL ─────────────────────────────────────────────
+function saveJournal() {
+  const today = new Date().toLocaleDateString();
+  const entry = {
+    date: today,
+    bias: document.getElementById('j-bias').value,
+    levels: document.getElementById('j-key').value,
+    mindset: document.getElementById('j-mind').value
+  };
+  try { localStorage.setItem(`tjr_${today.replace(/\//g,'-')}`, JSON.stringify(entry)); } catch(e) {}
+  const note = document.getElementById('saved-note');
+  note.style.display = 'block';
+  setTimeout(() => note.style.display = 'none', 3000);
+}
+
+// ─── QUOTES ──────────────────────────────────────────────
+const QUOTES = [
+  {
+    text: "The goal of a successful trader is to make the best trades. Money is secondary.",
+    author: "— Alexander Elder",
+    context: "Today: focus on executing your TJR process correctly — sweep, BOS, FVG. If you do that, the money takes care of itself."
+  },
+  {
+    text: "It's not whether you're right or wrong that's important, but how much money you make when you're right and how much you lose when you're wrong.",
+    author: "— George Soros",
+    context: "Today: your 1:2 R:R structure on NAS100 means you only need to be right 40% of the time to be profitable. Manage risk, not outcomes."
+  },
+  {
+    text: "The market is a device for transferring money from the impatient to the patient.",
+    author: "— Warren Buffett",
+    context: "Today: if no valid sweep forms by 10:15am, the patient trader closes the platform and waits for tomorrow. That IS the edge."
+  },
+  {
+    text: "Win or lose, everybody gets what they want out of the market. Some people seem to like to lose, so they win by losing money.",
+    author: "— Ed Seykota",
+    context: "Today: check your intentions honestly. Are you trading to follow the process or to feel the excitement? Process only."
+  },
+  {
+    text: "Risk comes from not knowing what you're doing.",
+    author: "— Warren Buffett",
+    context: "Today: you have a clear model — sweep, BOS, FVG, VWAP, POC. Knowing what you're doing removes most of the risk. Trust the framework."
+  },
+  {
+    text: "The biggest risk is not taking any risk. In a world that's changing really quickly, the only strategy that is guaranteed to fail is not taking risks.",
+    author: "— Mark Zuckerberg",
+    context: "Today: entering a valid A+ setup IS the right move. Hesitating when all your conditions are met is just fear dressed up as caution."
+  },
+  {
+    text: "I have noticed that everyone who has ever told me that the markets are efficient is poor.",
+    author: "— Larry Hite",
+    context: "Today: markets are not random — institutions leave footprints. Liquidity sweeps and BOS signals are those footprints. Follow the smart money."
+  },
+  {
+    text: "Do not anticipate and move without market confirmation — being a little late in your trade is your insurance that you are right or wrong.",
+    author: "— Jesse Livermore",
+    context: "Today: wait for the BOS confirmation after the sweep. Don't enter early. The confirmation is your insurance. A little late is fine."
+  },
+  {
+    text: "The elements of good trading are: cutting losses, cutting losses, and cutting losses.",
+    author: "— Ed Seykota",
+    context: "Today: your SL is placed just below the swept level for a reason. If it hits, honour it and close the trade. No exceptions."
+  },
+  {
+    text: "Throughout my financial career, I have continually witnessed examples of other people that I have known being ruined by a failure to respect risk.",
+    author: "— Larry Hite",
+    context: "Today: 1% risk maximum per trade on NAS100 and SPX500. Size correctly. Your account survival depends on it."
+  },
+  {
+    text: "The stock market is filled with individuals who know the price of everything, but the value of nothing.",
+    author: "— Phillip Fisher",
+    context: "Today: you're not guessing prices — you're reading institutional footprints through liquidity, structure, and volume. That's the edge."
+  },
+  {
+    text: "The key to trading success is emotional discipline. If intelligence were the key, there would be a lot more people making money trading.",
+    author: "— Victor Sperandeo",
+    context: "Today: you know the setup. You have the checklist. The only variable is whether you follow it under pressure. That's emotional discipline."
+  },
+  {
+    text: "The trend is your friend until the end when it bends.",
+    author: "— Ed Seykota",
+    context: "Today: your 4H bias is your trend. Trade in its direction only. When you start seeing signs of reversal structure, step back — don't fight it."
+  },
+  {
+    text: "I always define my risk, and I don't have to worry about it.",
+    author: "— Tony Saliba",
+    context: "Today: SL is set before you enter. Risk is defined. Once you're in, there's nothing to worry about — the plan is already made."
+  },
+  {
+    text: "The secret to being successful from a trading perspective is to have an indefatigable and an undying and unquenchable thirst for information and knowledge.",
+    author: "— Paul Tudor Jones",
+    context: "Today: you're backtesting, building frameworks, and studying daily. That curiosity and discipline is exactly what separates serious traders."
+  },
+  {
+    text: "In trading, the impossible happens about twice a year.",
+    author: "— Henri M. Simoes",
+    context: "Today: if NAS100 does something unexpected at the open, that's normal. Don't force a setup when the market isn't giving you one. Wait."
+  },
+  {
+    text: "You will never find fulfillment trading the markets if you don't enjoy and respect the process.",
+    author: "— Michael Carr",
+    context: "Today: respect the process — mark levels, check bias, run the checklist. Every morning you do this, you're building the foundation of a real edge."
+  },
+  {
+    text: "The most important thing is to keep the most important thing the most important thing.",
+    author: "— Donald P. Coduto",
+    context: "Today: the most important thing is your process, not today's P&L. Run the checklist. Follow the rules. The results come after the process."
+  },
+  {
+    text: "Opportunities come infrequently. When it rains gold, put out the bucket, not the thimble.",
+    author: "— Warren Buffett",
+    context: "Today: when you get a full A+ setup — sweep, BOS, FVG at VWAP and POC, both instruments agreeing — that's when you put out the bucket. Full size, full confidence."
+  },
+  {
+    text: "Every day I assume every position I have is wrong.",
+    author: "— Paul Tudor Jones",
+    context: "Today: go into the session without ego. Let the setup prove itself to you. Sweep first, BOS second, FVG entry third. Don't assume — confirm."
+  },
+  {
+    text: "I'm always thinking about losing money as opposed to making money. Don't focus on making money, focus on protecting what you have.",
+    author: "— Paul Tudor Jones",
+    context: "Today: if no A+ setup appears, you've protected your capital. That is a win. Every day you don't blow up is a day closer to consistency."
+  },
+  {
+    text: "Confidence is not 'I will profit on this trade.' Confidence is 'I will be fine whether or not I profit from this trade.'",
+    author: "— Yvan Byeajee",
+    context: "Today: your SL is defined, your risk is capped at 1%. Whether you win or lose, you'll be fine. Trade from that headspace."
+  },
+  {
+    text: "Amateur traders think about how much money they can make. Professional traders think about how much money they can lose.",
+    author: "— Unknown",
+    context: "Today: before you think about where price is going, think about where your SL is and how much you're willing to lose. That comes first."
+  },
+  {
+    text: "The hard work in trading comes in the preparation. The actual process of trading, however, should be effortless.",
+    author: "— Jack Schwager",
+    context: "Today: you've done the preparation — levels marked, bias set, checklist complete. Now the trading part should be simple. Just follow the plan."
+  },
+  {
+    text: "If you personalise losses, you can't trade.",
+    author: "— Bruce Kovner",
+    context: "Today: a loss on a valid setup is not YOUR loss — it's variance. The market doesn't know you. Don't take it personally. Move on clean."
+  },
+  {
+    text: "A peak performance trader is totally committed to being the best and doing whatever it takes to be the best.",
+    author: "— Van K. Tharp",
+    context: "Today: you're doing the work — backtesting, journaling, running checklists every morning. That commitment is exactly what peak traders do."
+  },
+  {
+    text: "What seems too high and risky to the majority generally goes higher and what seems low and cheap generally goes lower.",
+    author: "— William O'Neil",
+    context: "Today: don't talk yourself out of a valid setup because it looks extended. If the model confirms — sweep, BOS, FVG — trust the model."
+  },
+  {
+    text: "In this business if you're good, you're right six times out of ten. You're never going to be right nine times out of ten.",
+    author: "— Peter Lynch",
+    context: "Today: a 55–60% win rate with a 1:2 R:R is highly profitable. You don't need to be right every time. You need to be consistent."
+  },
+  {
+    text: "The stock market is a device for transferring money from the active to the patient.",
+    author: "— Warren Buffett",
+    context: "Today: if the open is choppy and there's no clean sweep, the patient trader wins by doing nothing. Inaction is often the best trade."
+  },
+  {
+    text: "I never try to predict or anticipate. I only try to react to what the market is telling me.",
+    author: "— Paul Tudor Jones",
+    context: "Today: don't predict where price is going. React to what happens at 9:30. Did it sweep? Did it break structure? Let the market tell you."
+  },
+  {
+    text: "The secret to successful trading is that there is no secret. It just takes discipline.",
+    author: "— Unknown",
+    context: "Today: run the checklist, wait for the setup, execute the rules. Every morning. That's it. That's the secret."
+  }
+];
+
+function loadQuote() {
+  const today = new Date();
+  const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+  const idx = dayOfYear % QUOTES.length;
+  const q = QUOTES[idx];
+
+  document.getElementById('quote-text').textContent = `"${q.text}"`;
+  document.getElementById('quote-author').textContent = q.author;
+  document.getElementById('quote-context').textContent = q.context;
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+updateAll();
+loadQuote();
+</script>
+</body>
+</html>
